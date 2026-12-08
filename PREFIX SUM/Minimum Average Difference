@@ -1,0 +1,28 @@
+class Solution {
+public:
+    typedef long long ll;
+    int minimumAverageDifference(vector<int>& nums) {
+        int n = nums.size();
+        ll total = 0;
+        for(auto &it : nums){
+            total += it;
+        }
+
+        int idx = 0;
+        ll preSum = 0, minDiff = LLONG_MAX;
+
+        for(int i = 0; i < n; i++){
+            preSum += nums[i];
+            ll sufSum = total - preSum;
+            ll left = preSum / (i+1);
+            ll right = (i == n-1) ? 0 : sufSum / (n-i-1);
+
+            int diff = abs(left - right);
+            if(diff < minDiff){
+                idx = i;
+                minDiff = diff;
+            }
+        }
+        return idx;
+    }
+};
