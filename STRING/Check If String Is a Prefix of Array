@@ -6,7 +6,7 @@ public:
             curr += it;
             if(curr.size() == s.size()){
                 return curr == s;
-            }
+            } 
         }
         return false;
     }
