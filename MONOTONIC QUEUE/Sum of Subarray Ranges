@@ -1,0 +1,99 @@
+class Solution {
+public:
+    typedef long long ll;
+    vector<int> findNSL(vector<int> &nums){
+        int n = nums.size();
+        vector<int> nsl(n, -1);
+        stack<int> st;
+        st.push(0);
+
+        for(int i = 1; i < n; i++){
+            while(!st.empty() && nums[st.top()] >= nums[i]) st.pop();
+            if(!st.empty()) nsl[i] = st.top();
+            st.push(i);
+        }
+        return nsl;
+    }
+
+    vector<int> findNGL(vector<int> &nums){
+        int n = nums.size();
+        vector<int> nsl(n, -1);
+        stack<int> st;
+        st.push(0);
+
+        for(int i = 1; i < n; i++){
+            while(!st.empty() && nums[st.top()] <= nums[i]) st.pop();
+            if(!st.empty()) nsl[i] = st.top();
+            st.push(i);
+        }
+        return nsl;
+    }
+
+    vector<int> findNSR(vector<int> &nums){
+        int n = nums.size();
+        vector<int> nsr(n, n);
+        stack<int> st;
+        st.push(n-1);
+
+        for(int i = n-2; i >= 0; i--){
+            while(!st.empty() && nums[st.top()] > nums[i]) st.pop();
+            if(!st.empty()) nsr[i] = st.top();
+            st.push(i);
+        }
+        return nsr;
+    }
+
+    vector<int> findNGR(vector<int> &nums){
+        int n = nums.size();
+        vector<int> nsr(n, n);
+        stack<int> st;
+        st.push(n-1);
+
+        for(int i = n-2; i >= 0; i--){
+            while(!st.empty() && nums[st.top()] < nums[i]) st.pop();
+            if(!st.empty()) nsr[i] = st.top();
+            st.push(i);
+        }
+        return nsr;
+    }
+
+    ll sumSubarrayMins(vector<int>& nums) {
+        int n = nums.size();
+        stack<int> st;
+        vector<int> nsl = findNSL(nums); 
+        vector<int> nsr = findNSR(nums);
+        ll ans = 0;
+
+        for(int i = 0; i < n; i++){
+            ll left = i - nsl[i];
+            ll right = nsr[i] - i;
+            ll ways = 1LL * left * right;
+
+            ll contri = 1LL * ways * nums[i];
+            ans += contri;
+        }
+        return ans;
+    }
+
+    ll sumSubarrayMaxs(vector<int>& nums) {
+        int n = nums.size();
+        stack<int> st;
+        vector<int> ngl = findNGL(nums); 
+        vector<int> ngr = findNGR(nums);
+        ll ans = 0;
+
+        for(int i = 0; i < n; i++){
+            ll left = i - ngl[i];
+            ll right = ngr[i] - i;
+            ll ways = 1LL * left * right;
+
+            ll contri = 1LL * ways * nums[i];
+            ans += contri;
+        }
+        return ans;
+    }
+
+    long long subArrayRanges(vector<int>& nums) {
+        return sumSubarrayMaxs(nums) - sumSubarrayMins(nums);      
+    }
+};
