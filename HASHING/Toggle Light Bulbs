@@ -1,0 +1,16 @@
+class Solution {
+public:
+    vector<int> toggleLightBulbs(vector<int>& bulbs) {
+        int n = bulbs.size();
+        vector<int> blb(101, 0);
+        for(int i = 0; i < n; i++){
+            blb[bulbs[i]] = abs(1 - blb[bulbs[i]]);
+        }
+
+        vector<int> ans;
+        for(int i = 1; i <= 100; i++){
+            if(blb[i]) ans.push_back(i);
+        }
+        return ans;
+    }
+};
